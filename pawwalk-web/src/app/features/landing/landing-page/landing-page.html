@@ -1,0 +1,22 @@
+<app-hero-section [highlights]="heroHighlights" (findWalkers)="onFindWalkers($event)" />
+<app-marquee [items]="marqueeItems" />
+<app-services-section [tiles]="serviceTiles" />
+<app-how-it-works-section [steps]="journeySteps" />
+<app-trust-section [points]="trustPoints" />
+<app-pricing-section [plans]="pricingPlans" />
+<app-testimonials-section [testimonials]="testimonials" />
+<app-walker-cta-section [perks]="walkerPerks" />
+<app-marquee [items]="marqueeItems" variant="pink" [tiltDeg]="1.5" [durationSeconds]="34" />
+<app-faq-section [items]="faqItems" />
+<app-cta-banner />
+
+<app-modal [(open)]="areaModalOpen" emoji="📍" title="Walkers are warming up!" size="sm">
+  <p>
+    We're live in select sectors of <strong>Noida &amp; Gurugram</strong>. Create a free account to see verified walkers
+    near <strong>{{ areaLabel() }}</strong>.
+  </p>
+  <ng-container modalFooter>
+    <a class="pw-btn" [routerLink]="signupUrl">Sign up free</a>
+    <button class="pw-btn pw-btn--outline" type="button" (click)="areaModalOpen.set(false)">Maybe later</button>
+  </ng-container>
+</app-modal>

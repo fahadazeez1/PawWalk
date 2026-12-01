@@ -1,0 +1,21 @@
+<section class="pw-section how" id="how-it-works">
+  <div class="pw-container">
+    <app-section-header
+      eyebrow="⚡ How it works"
+      title="Booked before your"
+      highlight="chai cools."
+      subtitle="Four steps from 'my dog needs a walk' to 'my dog is happily zonked'."
+    />
+
+    <ol class="steps">
+      @for (step of steps(); track step.title; let i = $index) {
+        <li class="step" [attr.data-tone]="step.tone" appReveal [revealDelay]="i * 120">
+          <span class="step__number">0{{ i + 1 }}</span>
+          <span class="step__emoji" aria-hidden="true">{{ step.emoji }}</span>
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p class="step__desc">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

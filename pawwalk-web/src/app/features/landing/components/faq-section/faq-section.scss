@@ -1,0 +1,34 @@
+@use 'mixins' as mx;
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: start;
+  gap: 56px;
+
+  @include mx.tablet-down { grid-template-columns: 1fr; gap: 0; }
+}
+
+.faq-aside {
+  position: sticky;
+  top: calc(var(--pw-nav-height) + 32px);
+
+  @include mx.tablet-down { position: static; }
+}
+
+.still-curious {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  background: var(--pw-pink-soft);
+  rotate: -1.5deg;
+
+  @include mx.tablet-down { margin-bottom: 32px; }
+}
+
+.still-curious__emoji {
+  font-size: 44px;
+  animation: pw-wiggle 1.6s ease-in-out infinite;
+}

@@ -1,0 +1,30 @@
+<div class="shell">
+  <aside class="story" [attr.data-tone]="content().tone">
+    <app-brand-logo />
+
+    <div class="story__body">
+      <!-- Tracking by title re-creates the block (and replays the animation) when content switches -->
+      @for (story of storyList(); track story.title) {
+        <div class="story__content" animate.enter="pw-pop-in">
+          <span class="story__emoji" aria-hidden="true">{{ story.emoji }}</span>
+          <h1 class="story__title">{{ story.title }}</h1>
+          <p class="story__subtitle">{{ story.subtitle }}</p>
+          <ul class="story__perks">
+            @for (perk of story.perks; track perk) {
+              <li class="pw-chip">{{ perk }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <span class="story__float story__float--1" aria-hidden="true">🐾</span>
+    <span class="story__float story__float--2" aria-hidden="true">🦴</span>
+  </aside>
+
+  <main class="form-panel">
+    <div class="form-panel__inner">
+      <ng-content />
+    </div>
+  </main>
+</div>

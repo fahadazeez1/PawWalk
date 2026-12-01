@@ -1,0 +1,26 @@
+<section class="pw-section love" id="love">
+  <div class="pw-container">
+    <app-section-header
+      eyebrow="💛 Pawrent love"
+      title="Pawrents are"
+      highlight="obsessed."
+      subtitle="Swipe through what happy humans (and their very tired dogs) say."
+    />
+
+    <app-swipe-carousel [items]="testimonials()" [autoplayMs]="4500" ariaLabel="Customer stories">
+      <ng-template let-item>
+        <figure class="card" [attr.data-tone]="item.tone">
+          <span class="card__quote-mark" aria-hidden="true">“</span>
+          <blockquote class="card__quote">{{ item.quote }}</blockquote>
+          <figcaption class="card__author">
+            <span class="card__avatar" aria-hidden="true">{{ item.emoji }}</span>
+            <span>
+              <strong>{{ item.ownerName }} &amp; {{ item.petName }}</strong>
+              <small>{{ item.area }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      </ng-template>
+    </app-swipe-carousel>
+  </div>
+</section>

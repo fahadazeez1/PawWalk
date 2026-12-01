@@ -1,0 +1,93 @@
+<app-auth-shell [content]="shellContent()">
+  <a class="back-home" [routerLink]="homeUrl">← Back to home</a>
+
+  <div class="form-header">
+    <h2>Create your account</h2>
+    <p>Free forever. Takes less than a minute. 🐾</p>
+  </div>
+
+  <div class="roles" role="radiogroup" aria-label="Account type">
+    @for (option of roleOptions; track option.value) {
+      <button
+        class="role-card"
+        type="button"
+        role="radio"
+        [class.role-card--active]="selectedRole() === option.value"
+        [attr.aria-checked]="selectedRole() === option.value"
+        (click)="selectRole(option.value)"
+      >
+        <span class="role-card__emoji" aria-hidden="true">{{ option.emoji }}</span>
+        <strong>{{ option.title }}</strong>
+        <small>{{ option.description }}</small>
+      </button>
+    }
+  </div>
+
+  @if (errorMessage(); as message) {
+    <nz-alert class="form-error" nzType="error" [nzMessage]="message" />
+  }
+
+  <form nz-form nzLayout="vertical" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <nz-form-item>
+      <nz-form-label nzFor="fullName" nzRequired>Full name</nz-form-label>
+      <nz-form-control nzErrorTip="Please enter your name (2–80 characters).">
+        <input nz-input id="fullName" formControlName="fullName" placeholder="Aarav Sharma" autocomplete="name" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzFor="email" nzRequired>Email</nz-form-label>
+      <nz-form-control nzErrorTip="Please enter a valid email address.">
+        <input nz-input id="email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <div class="row">
+      <nz-form-item>
+        <nz-form-label nzFor="phone" nzRequired>Mobile number</nz-form-label>
+        <nz-form-control nzErrorTip="Enter a valid 10-digit Indian mobile number.">
+          <nz-input-wrapper nzAddonBefore="+91">
+            <input nz-input id="phone" type="tel" inputmode="numeric" maxlength="10" formControlName="phone" placeholder="98XXXXXXXX" autocomplete="tel-national" />
+          </nz-input-wrapper>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzFor="city" nzRequired>City</nz-form-label>
+        <nz-form-control nzErrorTip="Please choose your city.">
+          <nz-select nzId="city" formControlName="city" nzPlaceHolder="Select city">
+            @for (city of cities; track city.value) {
+              <nz-option [nzValue]="city.value" [nzLabel]="city.label" />
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <nz-form-item>
+      <nz-form-label nzFor="password" nzRequired>Password</nz-form-label>
+      <nz-form-control nzErrorTip="Use at least 8 characters with a letter and a number.">
+        <nz-input-password>
+          <input nz-input id="password" formControlName="password" placeholder="Min 8 chars, letters + numbers" autocomplete="new-password" />
+        </nz-input-password>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control nzErrorTip="Please accept the terms to continue.">
+        <label nz-checkbox formControlName="acceptTerms">I agree to the Terms of Service and Privacy Policy</label>
+      </nz-form-control>
+    </nz-form-item>
+
+    <app-button type="submit" size="lg" [block]="true" [loading]="loading()">Create account 🎉</app-button>
+  </form>
+
+  <p class="form-switch">Already have an account? <a [routerLink]="loginUrl">Log in</a></p>
+</app-auth-shell>
+
+<app-modal [(open)]="successOpen" emoji="🎉" title="Welcome to the pack!" size="sm" [closeOnBackdrop]="false">
+  <p>Your account is ready. Log in to set up your profile and get going.</p>
+  <ng-container modalFooter>
+    <button class="pw-btn" type="button" (click)="goToLogin()">Go to login</button>
+  </ng-container>
+</app-modal>

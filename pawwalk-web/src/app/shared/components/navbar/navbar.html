@@ -1,0 +1,53 @@
+<header class="navbar" [class.navbar--scrolled]="scrolled()">
+  <div class="pw-container navbar__inner">
+    <app-brand-logo />
+
+    <nav class="navbar__links" aria-label="Main">
+      @for (link of links(); track link.label) {
+        <a class="navbar__link" [routerLink]="link.path" [fragment]="link.fragment" [queryParams]="link.queryParams">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="navbar__actions">
+      @for (action of actionItems(); track action.label) {
+        <a [class]="action.cssClass" [routerLink]="action.path" [queryParams]="action.queryParams">{{ action.label }}</a>
+      }
+    </div>
+
+    <button
+      class="navbar__burger"
+      type="button"
+      aria-label="Open menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="openMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<app-side-drawer [(open)]="menuOpen" ariaLabel="Main menu">
+  <app-brand-logo drawerHeader />
+  <nav class="drawer-nav" aria-label="Mobile">
+    @for (link of links(); track link.label) {
+      <a
+        class="drawer-nav__link"
+        [routerLink]="link.path"
+        [fragment]="link.fragment"
+        [queryParams]="link.queryParams"
+        (click)="closeMenu()"
+      >
+        {{ link.label }} <span aria-hidden="true">→</span>
+      </a>
+    }
+  </nav>
+  <div class="drawer-actions">
+    @for (action of drawerActionItems(); track action.label) {
+      <a [class]="action.cssClass" [routerLink]="action.path" [queryParams]="action.queryParams" (click)="closeMenu()">
+        {{ action.label }}
+      </a>
+    }
+  </div>
+</app-side-drawer>

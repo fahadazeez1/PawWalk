@@ -1,0 +1,25 @@
+<div class="faq">
+  @for (item of items(); track item.question; let i = $index) {
+    <div class="faq__item" [class.faq__item--open]="openIndex() === i" appReveal [revealDelay]="i * 50">
+      <h3 class="faq__heading">
+        <button
+          class="faq__question"
+          type="button"
+          [id]="baseId + '-q-' + i"
+          [attr.aria-expanded]="openIndex() === i"
+          [attr.aria-controls]="baseId + '-a-' + i"
+          (click)="toggle(i)"
+        >
+          <span class="faq__number">{{ i + 1 }}</span>
+          <span class="faq__text">{{ item.question }}</span>
+          <span class="faq__icon" aria-hidden="true">+</span>
+        </button>
+      </h3>
+      <div class="faq__answer" role="region" [id]="baseId + '-a-' + i" [attr.aria-labelledby]="baseId + '-q-' + i">
+        <div class="faq__answer-inner">
+          <p>{{ item.answer }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

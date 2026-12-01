@@ -1,0 +1,65 @@
+.pw-btn {
+  --btn-bg: var(--pw-ink);
+  --btn-fg: var(--pw-yellow);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  font-family: var(--pw-font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-pill);
+  box-shadow: var(--pw-shadow-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover:not(:disabled) {
+    color: var(--btn-fg);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--pw-shadow);
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--pw-ink);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+  &--yellow { --btn-bg: var(--pw-yellow); --btn-fg: var(--pw-ink); }
+  &--green { --btn-bg: var(--pw-green-bright); --btn-fg: var(--pw-ink); }
+  &--pink { --btn-bg: var(--pw-pink); --btn-fg: var(--pw-ink); }
+  &--outline { --btn-bg: var(--pw-white); --btn-fg: var(--pw-ink); }
+
+  &--sm { height: 40px; padding: 0 18px; font-size: 14px; }
+  &--lg { height: 56px; padding: 0 32px; font-size: 18px; }
+  &--block { display: flex; width: 100%; }
+}
+
+/* Dot-opacity loader: the standard in-button loading state */
+.dot-loader {
+  display: inline-flex;
+  gap: 6px;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pw-dot-opacity 1s infinite ease-in-out;
+
+    &:nth-child(2) { animation-delay: 0.15s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+  }
+}

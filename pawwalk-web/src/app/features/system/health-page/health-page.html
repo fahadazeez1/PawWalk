@@ -1,0 +1,12 @@
+<main class="health-page">
+  <nz-card nzTitle="PawWalk · System Health" class="health-card">
+    @if (health(); as h) {
+      <p>API: <nz-tag [nzColor]="h.status === 'UP' ? 'green' : 'red'">{{ h.status }}</nz-tag></p>
+      <p>Database: <nz-tag [nzColor]="h.database === 'UP' ? 'green' : 'red'">{{ h.database }}</nz-tag></p>
+      <p class="muted">Checked at {{ h.timestamp }}</p>
+    } @else if (error()) {
+      <p><nz-tag nzColor="red">DOWN</nz-tag> {{ error() }}</p>
+    }
+    <app-button [loading]="loading()" (click)="checkHealth()">Check again</app-button>
+  </nz-card>
+</main>

@@ -1,0 +1,59 @@
+<section class="hero">
+  <div class="pw-container hero__grid">
+    <div class="hero__copy">
+      <span class="pw-chip hero__chip" appReveal>🐾 Now walking in Noida &amp; Gurugram</span>
+
+      <h1 class="hero__title" appReveal [revealDelay]="100">
+        Walkies, but make it <span class="hero__title-pop">verified.</span>
+      </h1>
+
+      <p class="hero__subtitle" appReveal [revealDelay]="200">
+        Book ID-verified dog walkers near you in a few taps. Live updates, photo reports and prices that won't bite.
+        <strong>Walks from ₹69.</strong>
+      </p>
+
+      <form class="hero__search" [formGroup]="searchForm" (ngSubmit)="submit()" appReveal [revealDelay]="300">
+        <span class="hero__search-icon" aria-hidden="true">📍</span>
+        <label class="sr-only" for="hero-location">Your sector or society</label>
+        <input
+          nz-input
+          nzVariant="borderless"
+          id="hero-location"
+          formControlName="location"
+          placeholder="Enter your sector or society"
+          autocomplete="off"
+        />
+        <app-button type="submit">Find walkers</app-button>
+      </form>
+
+      <ul class="hero__highlights">
+        @for (highlight of highlights(); track highlight.label; let i = $index) {
+          <li class="pw-chip" appReveal [revealDelay]="400 + i * 80">{{ highlight.emoji }} {{ highlight.label }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true" appReveal revealEffect="zoom" [revealDelay]="150">
+      <div class="hero__ring"></div>
+      <div class="hero__blob">
+        <span class="hero__dog">🐕</span>
+      </div>
+
+      <div class="hero__card hero__card--notify pw-sticker">
+        <span class="hero__card-emoji">🎉</span>
+        <span>
+          <strong>Bruno's walk is done!</strong>
+          <small>32 min · 2.1 km · very happy</small>
+        </span>
+      </div>
+      <div class="hero__card hero__card--price pw-sticker">
+        ₹99 <small>/ 30 min</small>
+      </div>
+      <div class="hero__card hero__card--live pw-sticker"><span class="live-dot"></span> Live tracking</div>
+
+      <span class="hero__float hero__float--bone">🦴</span>
+      <span class="hero__float hero__float--ball">🎾</span>
+      <span class="hero__float hero__float--paw">🐾</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<div appReveal>
+  @if (eyebrow()) {
+    <span class="pw-chip eyebrow">{{ eyebrow() }}</span>
+  }
+  <h2 class="title">
+    {{ title() }}
+    @if (highlight()) {
+      <span class="pw-highlight">{{ highlight() }}</span>
+    }
+  </h2>
+  @if (subtitle()) {
+    <p class="subtitle">{{ subtitle() }}</p>
+  }
+</div>

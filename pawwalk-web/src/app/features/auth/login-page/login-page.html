@@ -1,0 +1,34 @@
+<app-auth-shell [content]="shellContent">
+  <a class="back-home" [routerLink]="homeUrl">← Back to home</a>
+
+  <div class="form-header">
+    <h2>Log in</h2>
+    <p>Good to see you again. 👋</p>
+  </div>
+
+  @if (errorMessage(); as message) {
+    <nz-alert class="form-error" nzType="error" [nzMessage]="message" />
+  }
+
+  <form nz-form nzLayout="vertical" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <nz-form-item>
+      <nz-form-label nzFor="email" nzRequired>Email</nz-form-label>
+      <nz-form-control nzErrorTip="Please enter a valid email address.">
+        <input nz-input id="email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzFor="password" nzRequired>Password</nz-form-label>
+      <nz-form-control nzErrorTip="Please enter your password.">
+        <nz-input-password>
+          <input nz-input id="password" formControlName="password" placeholder="Your password" autocomplete="current-password" />
+        </nz-input-password>
+      </nz-form-control>
+    </nz-form-item>
+
+    <app-button type="submit" size="lg" [block]="true" [loading]="loading()">Log in</app-button>
+  </form>
+
+  <p class="form-switch">New to PawWalk? <a [routerLink]="signupUrl">Create an account</a></p>
+</app-auth-shell>

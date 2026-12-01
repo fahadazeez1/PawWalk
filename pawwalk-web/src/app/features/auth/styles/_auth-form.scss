@@ -1,0 +1,44 @@
+// Shared by login + signup pages (emitted into each component's scoped CSS).
+
+.form-header {
+  margin-bottom: 28px;
+
+  h2 {
+    font-size: 36px;
+  }
+
+  p {
+    margin-top: 8px;
+    color: var(--pw-muted);
+  }
+}
+
+.form-error {
+  margin-bottom: 20px;
+}
+
+.form-switch {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--pw-muted);
+
+  a {
+    font-weight: 800;
+    color: var(--pw-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--pw-pink);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+}
+
+.back-home {
+  display: inline-flex;
+  margin-bottom: 24px;
+  font-weight: 700;
+  color: var(--pw-muted);
+
+  &:hover {
+    color: var(--pw-ink);
+  }
+}

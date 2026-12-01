@@ -1,0 +1,24 @@
+<section class="pw-section" id="services">
+  <div class="pw-container">
+    <app-section-header
+      eyebrow="🐕 Services"
+      title="Pick a walk,"
+      highlight="any walk."
+      subtitle="From quick potty breaks to full-on adventures. Every pup, every energy level."
+    />
+
+    <div class="tiles">
+      @for (tile of tiles(); track tile.title; let i = $index) {
+        <article class="tile" [attr.data-tone]="tile.tone" appReveal [revealDelay]="i * 70">
+          @if (tile.badge) {
+            <span class="tile__badge">{{ tile.badge }}</span>
+          }
+          <span class="tile__emoji" aria-hidden="true">{{ tile.emoji }}</span>
+          <h3 class="tile__title">{{ tile.title }}</h3>
+          <p class="tile__desc">{{ tile.description }}</p>
+          <span class="tile__price">{{ tile.priceLabel }}</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>

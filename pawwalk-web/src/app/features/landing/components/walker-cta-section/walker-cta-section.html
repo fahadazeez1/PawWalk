@@ -1,0 +1,35 @@
+<section class="pw-section" id="walkers">
+  <div class="pw-container">
+    <div class="panel" appReveal revealEffect="zoom">
+      <div class="panel__copy">
+        <span class="pw-chip panel__chip">🦮 For walkers</span>
+        <h2 class="panel__title">Love dogs? <br />Get paid to walk them.</h2>
+        <p class="panel__subtitle">
+          Join a small, verified crew of walkers in your neighbourhood. Set your hours, choose your area, and turn dog time
+          into income.
+        </p>
+        <ul class="panel__perks">
+          @for (perk of perks(); track perk.label; let i = $index) {
+            <li class="pw-chip" appReveal [revealDelay]="200 + i * 80">{{ perk.emoji }} {{ perk.label }}</li>
+          }
+        </ul>
+        <a class="pw-btn pw-btn--yellow pw-btn--lg" [routerLink]="signupUrl" [queryParams]="walkerQueryParams">
+          Become a walker →
+        </a>
+      </div>
+
+      <div class="panel__visual" aria-hidden="true">
+        <span class="panel__dog">🦮</span>
+        <div class="request pw-sticker">
+          <span class="request__label">New request 🔔</span>
+          <strong>Quick Stroll · 30 min</strong>
+          <small>Today, 6:30 PM · 0.8 km away</small>
+          <span class="request__actions">
+            <span class="request__btn request__btn--no">Pass</span>
+            <span class="request__btn request__btn--yes">Accept</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

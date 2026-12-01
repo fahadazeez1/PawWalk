@@ -1,0 +1,57 @@
+.love {
+  background: var(--pw-yellow-soft);
+  border-block: var(--pw-border);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 28px;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-lg);
+  box-shadow: var(--pw-shadow);
+}
+
+.card__quote-mark {
+  position: absolute;
+  top: -8px;
+  right: 20px;
+  font-family: Georgia, serif;
+  font-size: 96px;
+  line-height: 1;
+  color: var(--tone);
+  -webkit-text-stroke: 2px var(--pw-ink);
+}
+
+.card__quote {
+  flex: 1;
+  margin: 0 0 24px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  small {
+    display: block;
+    color: var(--pw-muted);
+  }
+}
+
+.card__avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 28px;
+  background: var(--tone);
+  border: var(--pw-border);
+  border-radius: 50%;
+}

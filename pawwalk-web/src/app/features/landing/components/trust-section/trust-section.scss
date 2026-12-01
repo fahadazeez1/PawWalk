@@ -1,0 +1,56 @@
+@use 'mixins' as mx;
+
+.trust {
+  --pw-highlight-color: var(--pw-yellow);
+
+  color: var(--pw-white);
+  background: var(--pw-green);
+
+  ::ng-deep .pw-highlight { color: var(--pw-ink); }
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  @include mx.tablet-down { grid-template-columns: repeat(2, 1fr); }
+  @include mx.mobile { grid-template-columns: 1fr; }
+}
+
+.point {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  color: var(--pw-ink);
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-md);
+  box-shadow: var(--pw-shadow);
+  transition: transform 0.25s var(--pw-ease-bounce);
+
+  &:hover { transform: translateY(-4px); }
+}
+
+.point__emoji {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+  background: var(--pw-yellow);
+  border: var(--pw-border);
+  border-radius: 16px;
+}
+
+.point__title {
+  margin-bottom: 6px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.point__desc {
+  font-size: 15px;
+  color: var(--pw-ink-soft);
+}

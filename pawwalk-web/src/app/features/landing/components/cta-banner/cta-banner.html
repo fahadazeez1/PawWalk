@@ -1,0 +1,13 @@
+<section class="cta">
+  <span class="cta__paw cta__paw--1" aria-hidden="true">🐾</span>
+  <span class="cta__paw cta__paw--2" aria-hidden="true">🦴</span>
+  <span class="cta__paw cta__paw--3" aria-hidden="true">🎾</span>
+  <div class="pw-container cta__inner" appReveal>
+    <h2 class="cta__title">Ready for walkies? 🐕</h2>
+    <p class="cta__subtitle">Your dog already said yes. Join PawWalk free in under a minute.</p>
+    <div class="cta__actions">
+      <a class="pw-btn pw-btn--lg" [routerLink]="signupUrl">Book a walk</a>
+      <a class="pw-btn pw-btn--lg pw-btn--outline" [routerLink]="signupUrl" [queryParams]="walkerQueryParams">Become a walker</a>
+    </div>
+  </div>
+</section>

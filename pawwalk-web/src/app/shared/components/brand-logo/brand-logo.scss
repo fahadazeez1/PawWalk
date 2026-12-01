@@ -1,0 +1,44 @@
+:host {
+  display: inline-flex;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pw-ink);
+
+  &:hover .logo__badge {
+    animation: pw-wiggle 0.4s ease-in-out 2;
+  }
+}
+
+.logo__badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  background: var(--pw-yellow);
+  border: var(--pw-border);
+  border-radius: 12px;
+  box-shadow: var(--pw-shadow-sm);
+  transform: rotate(-6deg);
+}
+
+.logo__text {
+  font-family: var(--pw-font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.logo__accent {
+  color: var(--pw-green);
+}
+
+:host(.brand-logo--light) {
+  .logo { color: var(--pw-white); }
+  .logo__accent { color: var(--pw-yellow); }
+  .logo__badge { border-color: var(--pw-white); box-shadow: 3px 3px 0 var(--pw-white); }
+}

@@ -1,0 +1,87 @@
+@keyframes pw-dot-opacity {
+  0%, 80%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+
+@keyframes pw-float {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+
+@keyframes pw-wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes pw-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pw-spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pw-fade-in-kf {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pw-fade-out-kf {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes pw-pop-in-kf {
+  from { opacity: 0; transform: translateY(24px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pw-slide-in-right-kf {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes pw-slide-out-right-kf {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* Classes used by Angular animate.enter / animate.leave */
+.pw-fade-in { animation: pw-fade-in-kf 0.2s ease-out; }
+.pw-fade-out { animation: pw-fade-out-kf 0.2s ease-in forwards; }
+.pw-pop-in { animation: pw-pop-in-kf 0.35s var(--pw-ease-bounce); }
+.pw-slide-in-right { animation: pw-slide-in-right-kf 0.3s var(--pw-ease-bounce); }
+.pw-slide-out-right { animation: pw-slide-out-right-kf 0.25s ease-in forwards; }
+
+/* Scroll reveal, toggled by the appReveal directive */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s var(--pw-ease-bounce);
+
+  &--up { transform: translateY(40px); }
+  &--left { transform: translateX(-48px); }
+  &--right { transform: translateX(48px); }
+  &--zoom { transform: scale(0.85); }
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

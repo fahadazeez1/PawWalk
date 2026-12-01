@@ -1,0 +1,26 @@
+<div class="carousel" role="region" aria-roledescription="carousel" [attr.aria-label]="ariaLabel()">
+  <div class="carousel__track" #track (scroll)="onScroll()">
+    @for (item of items(); track $index; let i = $index) {
+      <div class="carousel__slide" role="group" aria-roledescription="slide">
+        <ng-container *ngTemplateOutlet="slideTemplate(); context: { $implicit: item, index: i }" />
+      </div>
+    }
+  </div>
+
+  <div class="carousel__controls">
+    <button class="carousel__arrow" type="button" aria-label="Previous slide" (click)="prev()">←</button>
+    <div class="carousel__dots">
+      @for (item of items(); track $index; let i = $index) {
+        <button
+          class="carousel__dot"
+          type="button"
+          [class.carousel__dot--active]="activeIndex() === i"
+          [attr.aria-label]="'Go to slide ' + (i + 1)"
+          [attr.aria-current]="activeIndex() === i"
+          (click)="goTo(i)"
+        ></button>
+      }
+    </div>
+    <button class="carousel__arrow" type="button" aria-label="Next slide" (click)="next()">→</button>
+  </div>
+</div>

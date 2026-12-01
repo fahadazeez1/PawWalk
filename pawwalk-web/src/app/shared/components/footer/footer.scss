@@ -1,0 +1,70 @@
+@use 'mixins' as mx;
+
+.footer {
+  padding: 72px 0 28px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.78);
+  background: var(--pw-ink);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 40px;
+
+  @include mx.tablet-down { grid-template-columns: 1fr 1fr; }
+  @include mx.mobile { grid-template-columns: 1fr; }
+}
+
+.footer__tagline {
+  max-width: 300px;
+  margin-top: 16px;
+}
+
+.footer__heading {
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: var(--pw-yellow);
+  letter-spacing: 0;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  transition: color 0.2s ease, padding 0.2s ease;
+
+  &:hover {
+    padding-left: 4px;
+    color: var(--pw-yellow);
+  }
+}
+
+.footer__wordmark {
+  margin: 48px 0 8px;
+  font-family: var(--pw-font-heading);
+  font-size: clamp(64px, 17vw, 220px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 210, 63, 0.45);
+  user-select: none;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 20px;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}

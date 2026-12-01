@@ -1,0 +1,17 @@
+@if (open()) {
+  <div class="backdrop" animate.enter="pw-fade-in" animate.leave="pw-fade-out" (click)="close()"></div>
+  <aside
+    class="drawer"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="ariaLabel()"
+    animate.enter="pw-slide-in-right"
+    animate.leave="pw-slide-out-right"
+  >
+    <div class="drawer__header">
+      <ng-content select="[drawerHeader]" />
+      <button class="drawer__close" type="button" aria-label="Close menu" (click)="close()">✕</button>
+    </div>
+    <div class="drawer__body"><ng-content /></div>
+  </aside>
+}

@@ -1,0 +1,19 @@
+.health-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pw-yellow);
+}
+
+.health-card {
+  width: 420px;
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-md);
+  box-shadow: var(--pw-shadow);
+}
+
+.muted {
+  color: var(--pw-muted);
+  font-size: 12px;
+}

@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="pw-container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <app-brand-logo tone="light" />
+        @if (tagline()) {
+          <p class="footer__tagline">{{ tagline() }}</p>
+        }
+      </div>
+
+      @for (column of columns(); track column.title) {
+        <div class="footer__column">
+          <h3 class="footer__heading">{{ column.title }}</h3>
+          <ul>
+            @for (link of column.links; track link.label) {
+              <li>
+                <a [routerLink]="link.path" [fragment]="link.fragment" [queryParams]="link.queryParams">{{ link.label }}</a>
+              </li>
+            }
+            @for (note of column.notes; track note) {
+              <li class="footer__note">{{ note }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <p class="footer__wordmark" aria-hidden="true">pawwalk</p>
+
+    <div class="footer__bottom">
+      <span>© {{ year }} PawWalk. All rights reserved.</span>
+      <span>Made with 🐾 for Indian pups</span>
+    </div>
+  </div>
+</footer>

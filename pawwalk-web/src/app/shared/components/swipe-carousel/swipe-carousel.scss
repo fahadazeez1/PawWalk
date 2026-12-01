@@ -1,0 +1,82 @@
+@use 'mixins' as mx;
+
+:host {
+  --slides-per-view: 3;
+  --slide-gap: 24px;
+
+  display: block;
+
+  @include mx.tablet-down { --slides-per-view: 2; }
+  @include mx.mobile { --slides-per-view: 1.12; --slide-gap: 16px; }
+}
+
+.carousel__track {
+  display: flex;
+  gap: var(--slide-gap);
+  padding: 8px 8px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.carousel__slide {
+  flex: 0 0 calc((100% - (var(--slides-per-view) - 1) * var(--slide-gap)) / var(--slides-per-view));
+  scroll-snap-align: start;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.carousel__arrow {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  font-weight: 800;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: 50%;
+  box-shadow: var(--pw-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+
+  &:hover {
+    background: var(--pw-yellow);
+    transform: translate(-1px, -1px);
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+}
+
+.carousel__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  background: var(--pw-white);
+  border: 2px solid var(--pw-ink);
+  border-radius: var(--pw-radius-pill);
+  cursor: pointer;
+  transition: width 0.3s var(--pw-ease-bounce), background 0.2s ease;
+
+  &--active {
+    width: 28px;
+    background: var(--pw-ink);
+  }
+}

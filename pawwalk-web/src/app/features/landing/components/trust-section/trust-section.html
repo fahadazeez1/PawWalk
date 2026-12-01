@@ -1,0 +1,23 @@
+<section class="pw-section trust" id="safety">
+  <div class="pw-container">
+    <app-section-header
+      eyebrow="🛡️ Safety first"
+      title="Trust isn't a feature. It's the"
+      highlight="whole leash."
+      subtitle="We built PawWalk around one question: would we hand our own dog to this person?"
+      tone="light"
+    />
+
+    <div class="points">
+      @for (point of points(); track point.title; let i = $index) {
+        <article class="point" appReveal [revealEffect]="i % 2 === 0 ? 'left' : 'right'" [revealDelay]="i * 60">
+          <span class="point__emoji" aria-hidden="true">{{ point.emoji }}</span>
+          <div>
+            <h3 class="point__title">{{ point.title }}</h3>
+            <p class="point__desc">{{ point.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

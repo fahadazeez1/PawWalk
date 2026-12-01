@@ -1,0 +1,31 @@
+<section class="pw-section" id="pricing">
+  <div class="pw-container">
+    <app-section-header
+      eyebrow="💸 Pricing"
+      title="Budget-friendly."
+      highlight="Tail-approved."
+      subtitle="Simple per-walk pricing. You always see the full breakdown before you confirm."
+    />
+
+    <div class="plans">
+      @for (plan of plans(); track plan.name; let i = $index) {
+        <article class="plan" [class.plan--popular]="plan.popular" [attr.data-tone]="plan.tone" appReveal [revealDelay]="i * 100">
+          @if (plan.popular) {
+            <span class="plan__ribbon">Most loved 💛</span>
+          }
+          <header class="plan__header">
+            <span class="plan__emoji" aria-hidden="true">{{ plan.emoji }}</span>
+            <h3 class="plan__name">{{ plan.name }}</h3>
+            <p class="plan__price">{{ plan.price }} <span>/ {{ plan.duration }}</span></p>
+          </header>
+          <ul class="plan__features">
+            @for (feature of plan.features; track feature) {
+              <li><span aria-hidden="true">✓</span> {{ feature }}</li>
+            }
+          </ul>
+          <a class="pw-btn pw-btn--block" [class.pw-btn--outline]="!plan.popular" [routerLink]="signupUrl">Book this walk</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

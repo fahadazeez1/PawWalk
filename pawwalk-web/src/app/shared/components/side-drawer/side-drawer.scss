@@ -1,0 +1,44 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(21, 21, 21, 0.45);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 86vw);
+  padding: 20px;
+  background: var(--pw-yellow);
+  border-left: var(--pw-border);
+}
+
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.drawer__close {
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  font-size: 16px;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: 50%;
+  box-shadow: var(--pw-shadow-sm);
+  cursor: pointer;
+}
+
+.drawer__body {
+  flex: 1;
+  overflow-y: auto;
+}

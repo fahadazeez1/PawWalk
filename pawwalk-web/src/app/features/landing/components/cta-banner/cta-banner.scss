@@ -1,0 +1,38 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0;
+  text-align: center;
+  background-color: var(--pw-yellow);
+  background-image: radial-gradient(rgba(21, 21, 21, 0.12) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  border-top: var(--pw-border);
+}
+
+.cta__title {
+  font-size: clamp(40px, 7vw, 80px);
+}
+
+.cta__subtitle {
+  margin: 16px 0 32px;
+  font-size: 19px;
+  color: var(--pw-ink-soft);
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cta__paw {
+  position: absolute;
+  font-size: 56px;
+  opacity: 0.9;
+  animation: pw-float 4s ease-in-out infinite;
+
+  &--1 { --rot: -20deg; top: 18%; left: 8%; }
+  &--2 { --rot: 25deg; bottom: 14%; right: 10%; animation-delay: -1.5s; }
+  &--3 { top: 14%; right: 18%; font-size: 40px; animation-delay: -2.5s; }
+}

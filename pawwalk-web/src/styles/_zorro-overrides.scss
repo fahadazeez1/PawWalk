@@ -1,0 +1,43 @@
+/* Keep NG-Zorro's standard components, tuned to the PawWalk look */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select .ant-select-selector,
+.ant-input-group-addon {
+  font-family: var(--pw-font-body);
+}
+
+.ant-input,
+.ant-input-affix-wrapper {
+  min-height: 44px;
+  border-radius: var(--pw-radius-sm);
+}
+
+.ant-select-single .ant-select-selector,
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  min-height: 44px;
+  border-radius: var(--pw-radius-sm) !important;
+  align-items: center;
+}
+
+.ant-input:focus,
+.ant-input:hover,
+.ant-input-affix-wrapper:focus-within,
+.ant-input-affix-wrapper:hover,
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--pw-ink) !important;
+  box-shadow: none !important;
+}
+
+.ant-form-item-label > label {
+  font-weight: 700;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background: var(--pw-green);
+  border-color: var(--pw-green);
+}
+
+.ant-alert {
+  border-radius: var(--pw-radius-sm);
+}

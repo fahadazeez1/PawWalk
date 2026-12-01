@@ -1,0 +1,19 @@
+<section class="pw-section" id="faq">
+  <div class="pw-container faq-grid">
+    <div class="faq-aside">
+      <app-section-header
+        eyebrow="🤔 FAQ"
+        title="Questions? We've got"
+        highlight="answers."
+        subtitle="Everything pawrents usually ask before their first booking."
+        align="left"
+      />
+      <div class="still-curious pw-sticker">
+        <span class="still-curious__emoji" aria-hidden="true">🐶</span>
+        <p><strong>Still curious?</strong> Create a free account and explore walkers near you. No booking needed.</p>
+        <a class="pw-btn pw-btn--sm pw-btn--yellow" [routerLink]="signupUrl">Sign up free</a>
+      </div>
+    </div>
+    <app-faq-accordion [items]="items()" />
+  </div>
+</section>

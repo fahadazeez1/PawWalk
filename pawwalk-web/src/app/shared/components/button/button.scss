@@ -1,0 +1,26 @@
+:host {
+  display: inline-flex;
+}
+
+:host(.block) {
+  display: flex;
+  width: 100%;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label--hidden {
+  visibility: hidden;
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  align-items: center;
+  justify-content: center;
+}

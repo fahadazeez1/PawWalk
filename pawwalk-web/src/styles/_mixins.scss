@@ -1,0 +1,14 @@
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+@mixin mobile {
+  @media (max-width: #{$bp-md - 1}) { @content; }
+}
+
+@mixin tablet-down {
+  @media (max-width: #{$bp-lg - 1}) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-lg) { @content; }
+}

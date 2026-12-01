@@ -1,0 +1,12 @@
+<div class="marquee" [attr.aria-label]="items().join(', ')" role="img">
+  <div class="marquee__track" aria-hidden="true">
+    @for (copy of [0, 1]; track copy) {
+      <div class="marquee__group">
+        @for (item of items(); track $index) {
+          <span class="marquee__item">{{ item }}</span>
+          <span class="marquee__sep">✦</span>
+        }
+      </div>
+    }
+  </div>
+</div>
