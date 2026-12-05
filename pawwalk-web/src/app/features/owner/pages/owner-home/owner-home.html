@@ -1,0 +1,139 @@
+<div class="home pw-page">
+  <!-- Hero: greeting + location search -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="hero__greeting">{{ greeting }}, {{ firstName() }} 👋</p>
+      <h1 class="hero__title">{{ heroLine() }}</h1>
+      <app-location-search
+        class="hero__search"
+        placeholder="Where should we pick up?"
+        buttonLabel="Find walkers"
+        (search)="onSearch($event)"
+      />
+      <ul class="hero__stats">
+        @for (stat of heroStats(); track stat.label; let i = $index) {
+          <li class="pw-chip" appReveal [revealDelay]="200 + i * 80">{{ stat.emoji }} {{ stat.label }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <span class="hero__pet">{{ heroPet()?.emoji ?? '🐕' }}</span>
+      <span class="hero__sticker hero__sticker--time">Walkies o'clock ⏰</span>
+      <span class="hero__sticker hero__sticker--bone">🦴</span>
+      <span class="hero__sticker hero__sticker--ball">🎾</span>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">What does {{ heroPet()?.name ?? 'your pup' }} need today?</h2>
+    </div>
+    @if (loading()) {
+      <div class="skeleton-row">
+        @for (slot of skeletons; track slot) {
+          <app-skeleton [height]="140" [radius]="18" />
+        }
+      </div>
+    } @else {
+      <app-service-picker [services]="services()" (select)="onServiceSelect($event)" />
+    }
+  </section>
+
+  <div class="grid">
+    <div class="grid__main">
+      <!-- Upcoming walk -->
+      @if (loading()) {
+        <app-skeleton [height]="260" [radius]="28" />
+      } @else if (upcomingWalk(); as walk) {
+        <app-upcoming-walk-card [walk]="walk" appReveal />
+      } @else {
+        <app-empty-state emoji="📅" title="No walks booked" message="Your next adventure is one tap away.">
+          <a class="pw-btn pw-btn--sm" [routerLink]="searchUrl">Book a walk</a>
+        </app-empty-state>
+      }
+
+      <!-- Nearby walkers -->
+      <section class="block nearby">
+        <div class="block__head">
+          <h2 class="block__title">Walkers near you 📍</h2>
+          <a class="pw-link" [routerLink]="searchUrl">See all →</a>
+        </div>
+        @if (loading()) {
+          <div class="skeleton-row skeleton-row--cards">
+            @for (slot of skeletons; track slot) {
+              <app-skeleton [height]="250" [radius]="28" />
+            }
+          </div>
+        } @else {
+          <app-swipe-carousel [items]="nearbyWalkers()" ariaLabel="Walkers near you">
+            <ng-template let-walker>
+              <app-walker-card [walker]="walker" />
+            </ng-template>
+          </app-swipe-carousel>
+        }
+      </section>
+
+      <!-- Recent walks -->
+      <section class="pw-card" appReveal>
+        <div class="pw-card__header">
+          <h2 class="pw-card__title">Recent walks 🦮</h2>
+        </div>
+        @if (loading()) {
+          @for (slot of skeletons; track slot) {
+            <app-skeleton class="list-skeleton" [height]="76" [radius]="18" />
+          }
+        } @else {
+          <div class="stack">
+            @for (walk of recentWalks(); track walk.bookingId; let i = $index) {
+              <app-recent-walk-item [walk]="walk" appReveal [revealDelay]="i * 70" />
+            } @empty {
+              <app-empty-state emoji="🐾" title="No walks yet" message="Your walk history will show up here." />
+            }
+          </div>
+        }
+      </section>
+    </div>
+
+    <aside class="grid__side">
+      @if (profile(); as me) {
+        <app-profile-completion-card
+          [items]="me.completion"
+          [percent]="completionPercent()"
+          [showProfileLink]="true"
+          appReveal
+          revealEffect="right"
+        />
+
+        <section class="pw-card" appReveal revealEffect="right" [revealDelay]="100">
+          <div class="pw-card__header">
+            <h2 class="pw-card__title">My pack 🐾</h2>
+            <a class="pw-link" [routerLink]="profileUrl" fragment="pets">Manage</a>
+          </div>
+          <div class="stack">
+            @for (pet of me.pets; track pet.id) {
+              <app-pet-card [pet]="pet" />
+            }
+          </div>
+        </section>
+      } @else {
+        <app-skeleton [height]="320" [radius]="28" />
+        <app-skeleton [height]="220" [radius]="28" />
+      }
+
+      <section class="pw-card" appReveal revealEffect="right" [revealDelay]="200">
+        <div class="pw-card__header">
+          <h2 class="pw-card__title">Recent activity ⚡</h2>
+        </div>
+        @if (loading()) {
+          @for (slot of skeletons; track slot) {
+            <app-skeleton class="list-skeleton" [height]="56" />
+          }
+        } @else {
+          <app-activity-timeline [items]="activity()" />
+        }
+      </section>
+    </aside>
+  </div>
+</div>

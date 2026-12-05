@@ -1,0 +1,86 @@
+@use 'mixins' as mx;
+
+.walk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--pw-white);
+  border: 2px solid rgba(21, 21, 21, 0.12);
+  border-radius: var(--pw-radius-md);
+  transition: border-color 0.2s ease, transform 0.2s var(--pw-ease-bounce);
+
+  &:hover {
+    border-color: var(--pw-ink);
+    transform: translateX(4px);
+  }
+
+  @include mx.mobile {
+    flex-wrap: wrap;
+  }
+}
+
+.walk__emoji {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 26px;
+  background: var(--tone-soft);
+  border: var(--pw-border);
+  border-radius: 16px;
+}
+
+.walk__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.walk__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.walk__title {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.walk__who,
+.walk__stats {
+  font-size: 13px;
+  color: var(--pw-muted);
+}
+
+.walk__stars {
+  color: #f5a623;
+  letter-spacing: 1px;
+}
+
+.walk__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+
+  @include mx.mobile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+.walk__price {
+  font-family: var(--pw-font-heading);
+  font-size: 18px;
+}
+
+.walk__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

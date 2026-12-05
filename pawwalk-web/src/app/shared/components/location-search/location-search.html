@@ -1,0 +1,32 @@
+<form class="search" [class.search--compact]="compact()" [formGroup]="form" (ngSubmit)="submit()">
+  <span class="search__icon" aria-hidden="true">📍</span>
+  <label class="sr-only" [for]="inputId">Search location</label>
+  <input
+    nz-input
+    nzVariant="borderless"
+    [id]="inputId"
+    formControlName="query"
+    [placeholder]="placeholder()"
+    [nzAutocomplete]="auto"
+    autocomplete="off"
+  />
+  <app-button type="submit" [size]="buttonSize()">{{ buttonLabel() }}</app-button>
+</form>
+
+<nz-autocomplete #auto nzOverlayClassName="pw-location-dropdown" (selectionChange)="onSelect($event)">
+  @for (group of groups(); track group.type) {
+    <nz-auto-optgroup [nzLabel]="group.label">
+      @for (suggestion of group.items; track suggestion.id) {
+        <nz-auto-option [nzValue]="suggestion.value" [nzLabel]="suggestion.value">
+          <span class="pw-suggestion">
+            <span class="pw-suggestion__emoji" aria-hidden="true">{{ group.emoji }}</span>
+            <span class="pw-suggestion__text">
+              <strong>{{ suggestion.label }}</strong>
+              <small>{{ suggestion.subtitle }}</small>
+            </span>
+          </span>
+        </nz-auto-option>
+      }
+    </nz-auto-optgroup>
+  }
+</nz-autocomplete>

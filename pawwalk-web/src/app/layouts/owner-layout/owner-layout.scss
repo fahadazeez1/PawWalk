@@ -1,0 +1,231 @@
+@use 'mixins' as mx;
+
+$sidebar-width: 260px;
+
+.shell__sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 700;
+  width: $sidebar-width;
+
+  @include mx.tablet-down { display: none; }
+}
+
+.shell__main {
+  min-height: 100dvh;
+  margin-left: $sidebar-width;
+  background-color: var(--pw-cream);
+  background-image: radial-gradient(rgba(21, 21, 21, 0.06) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+
+  @include mx.tablet-down { margin-left: 0; }
+}
+
+.shell__bottom-nav {
+  display: none;
+
+  @include mx.tablet-down { display: block; }
+}
+
+/* ---------- sidebar footer ---------- */
+.tip {
+  padding: 16px;
+  font-size: 13px;
+  background: var(--pw-yellow-soft);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-md);
+  rotate: -1.5deg;
+
+  p {
+    margin-top: 4px;
+    color: var(--pw-ink-soft);
+  }
+}
+
+.tip__emoji {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 24px;
+  animation: pw-wiggle 2s ease-in-out infinite;
+}
+
+.logout {
+  padding: 10px;
+  font-family: var(--pw-font-body);
+  font-weight: 700;
+  color: var(--pw-muted);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--pw-radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--pw-ink);
+    background: var(--pw-pink-soft);
+  }
+}
+
+/* ---------- topbar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 32px;
+  background: rgba(255, 250, 240, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--pw-border);
+
+  @include mx.tablet-down { padding: 12px 16px; gap: 10px; }
+}
+
+.topbar__logo {
+  display: none;
+
+  @include mx.tablet-down { display: inline-flex; }
+  @include mx.mobile { display: none; }
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 14px 6px 8px;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-pill);
+  box-shadow: var(--pw-shadow-sm);
+  transition: transform 0.2s var(--pw-ease-bounce);
+
+  &:hover {
+    transform: translate(-1px, -2px);
+  }
+}
+
+.location-pill__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--pw-yellow);
+  border-radius: 50%;
+}
+
+.location-pill__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+
+  small {
+    font-size: 11px;
+    color: var(--pw-muted);
+  }
+
+  strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: 50%;
+  box-shadow: var(--pw-shadow-sm);
+  cursor: pointer;
+
+  &--ringing > span:first-child {
+    animation: bell-ring 2.4s ease-in-out infinite;
+  }
+}
+
+.bell__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  color: var(--pw-white);
+  background: var(--pw-pink);
+  border: 2px solid var(--pw-ink);
+  border-radius: var(--pw-radius-pill);
+  animation: pw-pop-in-kf 0.4s var(--pw-ease-bounce);
+}
+
+.me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px 3px 3px;
+  font-weight: 800;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-pill);
+
+  @include mx.mobile {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+.me__name {
+  @include mx.mobile { display: none; }
+}
+
+/* ---------- content ---------- */
+.content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+
+  @include mx.tablet-down { padding: 20px 16px 120px; }
+}
+
+/* ---------- notification drawer ---------- */
+.drawer-title {
+  font-size: 24px;
+}
+
+.drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-all {
+  margin-top: 20px;
+}
+
+@keyframes bell-ring {
+  0%, 60%, 100% { transform: rotate(0); }
+  65% { transform: rotate(14deg); }
+  70% { transform: rotate(-12deg); }
+  75% { transform: rotate(10deg); }
+  80% { transform: rotate(-8deg); }
+  85% { transform: rotate(4deg); }
+}

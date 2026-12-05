@@ -1,0 +1,18 @@
+<button
+  class="notif"
+  type="button"
+  [attr.data-tone]="tone()"
+  [class.notif--unread]="!notification().read"
+  [class.notif--compact]="compact()"
+  (click)="open.emit(notification())"
+>
+  <span class="notif__emoji" aria-hidden="true">{{ notification().emoji }}</span>
+  <span class="notif__body">
+    <strong class="notif__title">{{ notification().title }}</strong>
+    <span class="notif__message">{{ notification().message }}</span>
+    <time class="notif__time" [attr.datetime]="notification().createdAt">{{ notification().createdAt | relativeTime }}</time>
+  </span>
+  @if (!notification().read) {
+    <span class="notif__dot" aria-label="Unread"></span>
+  }
+</button>

@@ -1,0 +1,32 @@
+<article class="walk" [attr.data-tone]="walk().tone">
+  <span class="walk__emoji" aria-hidden="true">{{ walk().serviceEmoji }}</span>
+
+  <div class="walk__info">
+    <div class="walk__title-row">
+      <h4 class="walk__title">{{ walk().serviceName }}</h4>
+      <span class="pw-status" [attr.data-tone]="statusMeta().tone">{{ statusMeta().label }}</span>
+    </div>
+    <p class="walk__who">{{ walk().petName }} with {{ walk().walkerName }} · {{ walk().completedAt | relativeTime }}</p>
+    @if (isCompleted()) {
+      <p class="walk__stats">
+        ⏱️ {{ walk().durationMinutes }} min
+        @if (walk().distanceKm) {
+          · 📏 {{ walk().distanceKm }} km
+        }
+        @if (stars()) {
+          · <span class="walk__stars" aria-label="Your rating">{{ stars() }}</span>
+        }
+      </p>
+    }
+  </div>
+
+  <div class="walk__side">
+    <strong class="walk__price">{{ walk().priceInr | currency: currency : 'symbol' : '1.0-0' }}</strong>
+    <div class="walk__actions">
+      @if (canRate()) {
+        <button class="pw-link" type="button" (click)="rate()">Rate ⭐</button>
+      }
+      <a class="pw-btn pw-btn--sm pw-btn--outline" [routerLink]="searchUrl" [queryParams]="bookAgainParams()">Book again</a>
+    </div>
+  </div>
+</article>

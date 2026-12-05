@@ -41,3 +41,74 @@
 .ant-alert {
   border-radius: var(--pw-radius-sm);
 }
+
+.ant-switch-checked {
+  background: var(--pw-green) !important;
+}
+
+.ant-pagination-item-active {
+  background: var(--pw-yellow);
+  border-color: var(--pw-ink) !important;
+
+  a {
+    color: var(--pw-ink) !important;
+    font-weight: 800;
+  }
+}
+
+.ant-select-multiple .ant-select-selection-item {
+  background: var(--pw-yellow-soft);
+  border: 1px solid var(--pw-ink);
+  border-radius: var(--pw-radius-pill);
+}
+
+/* Location autocomplete dropdown (rendered in an overlay, so styled globally) */
+.pw-location-dropdown {
+  padding: 8px;
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-md) !important;
+  box-shadow: var(--pw-shadow) !important;
+
+  .ant-select-item-group {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pw-muted);
+  }
+
+  .ant-select-item-option {
+    border-radius: var(--pw-radius-sm);
+  }
+
+  .ant-select-item-option-active {
+    background: var(--pw-yellow-soft) !important;
+  }
+}
+
+.pw-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pw-suggestion__emoji {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  background: var(--pw-cream);
+  border: 1.5px solid var(--pw-ink);
+  border-radius: 10px;
+}
+
+.pw-suggestion__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+
+  small {
+    color: var(--pw-muted);
+  }
+}

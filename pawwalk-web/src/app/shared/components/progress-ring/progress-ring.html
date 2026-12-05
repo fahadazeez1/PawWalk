@@ -1,0 +1,14 @@
+<svg [attr.viewBox]="viewBox()" role="progressbar" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
+  <circle class="track" [attr.cx]="center()" [attr.cy]="center()" [attr.r]="radius()" [attr.stroke-width]="stroke()" />
+  <circle
+    class="bar"
+    [attr.cx]="center()"
+    [attr.cy]="center()"
+    [attr.r]="radius()"
+    [attr.stroke-width]="stroke()"
+    [attr.stroke-dasharray]="circumference()"
+    [attr.stroke-dashoffset]="dashOffset()"
+    [style.--circumference]="circumferenceCss()"
+  />
+</svg>
+<div class="label"><ng-content /></div>

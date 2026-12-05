@@ -111,3 +111,54 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- App (logged-in) building blocks ---------- */
+.pw-page {
+  animation: pw-page-enter-kf 0.45s var(--pw-ease-bounce);
+}
+
+.pw-card {
+  padding: 24px;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-lg);
+  box-shadow: var(--pw-shadow);
+}
+
+.pw-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pw-card__title {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.pw-link {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--pw-pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Status / tag chip; colour comes from data-tone */
+.pw-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: var(--tone-soft, var(--pw-yellow-soft));
+  border: 1.5px solid var(--pw-ink);
+  border-radius: var(--pw-radius-pill);
+}

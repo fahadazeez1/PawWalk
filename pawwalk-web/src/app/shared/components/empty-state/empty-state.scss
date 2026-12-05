@@ -1,0 +1,29 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--pw-white);
+  border: 2px dashed rgba(21, 21, 21, 0.3);
+  border-radius: var(--pw-radius-lg);
+}
+
+.empty__emoji {
+  font-size: 56px;
+  animation: pw-wiggle 1.6s ease-in-out infinite;
+}
+
+.empty__title {
+  font-size: 22px;
+}
+
+.empty__message {
+  max-width: 360px;
+  color: var(--pw-muted);
+}
+
+.empty__action:not(:empty) {
+  margin-top: 12px;
+}

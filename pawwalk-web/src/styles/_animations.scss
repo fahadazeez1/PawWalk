@@ -37,6 +37,11 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes pw-page-enter-kf {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes pw-slide-in-right-kf {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }

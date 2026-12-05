@@ -17,6 +17,23 @@
   margin-bottom: 20px;
 }
 
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pw-muted);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 2px dashed rgba(21, 21, 21, 0.2);
+  }
+}
+
 .form-switch {
   margin-top: 24px;
   text-align: center;

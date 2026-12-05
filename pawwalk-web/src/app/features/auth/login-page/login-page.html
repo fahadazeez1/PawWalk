@@ -10,6 +10,9 @@
     <nz-alert class="form-error" nzType="error" [nzMessage]="message" />
   }
 
+  <app-google-button [loading]="googleLoading()" [disabled]="busy()" (pressed)="continueWithGoogle()" />
+  <div class="or-divider">or log in with email</div>
+
   <form nz-form nzLayout="vertical" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <nz-form-item>
       <nz-form-label nzFor="email" nzRequired>Email</nz-form-label>
@@ -27,7 +30,7 @@
       </nz-form-control>
     </nz-form-item>
 
-    <app-button type="submit" size="lg" [block]="true" [loading]="loading()">Log in</app-button>
+    <app-button type="submit" size="lg" [block]="true" [loading]="emailLoading()" [disabled]="busy()">Log in</app-button>
   </form>
 
   <p class="form-switch">New to PawWalk? <a [routerLink]="signupUrl">Create an account</a></p>

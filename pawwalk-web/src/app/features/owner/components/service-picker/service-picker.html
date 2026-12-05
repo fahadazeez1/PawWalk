@@ -1,0 +1,36 @@
+@if (variant() === 'tiles') {
+  <div class="tiles">
+    @for (service of services(); track service.code; let i = $index) {
+      <button
+        class="tile"
+        type="button"
+        [attr.data-tone]="service.tone"
+        appReveal
+        revealEffect="zoom"
+        [revealDelay]="i * 60"
+        (click)="select.emit(service.code)"
+      >
+        <span class="tile__emoji" aria-hidden="true">{{ service.emoji }}</span>
+        <strong class="tile__name">{{ service.name }}</strong>
+        <small class="tile__meta">
+          {{ service.durationMinutes }} min · {{ service.startingPriceInr | currency: currency : 'symbol' : '1.0-0' }}
+        </small>
+      </button>
+    }
+  </div>
+} @else {
+  <div class="chips" role="group" aria-label="Service type">
+    @for (service of services(); track service.code) {
+      <button
+        class="chip"
+        type="button"
+        [attr.data-tone]="service.tone"
+        [class.chip--active]="selected() === service.code"
+        [attr.aria-pressed]="selected() === service.code"
+        (click)="select.emit(service.code)"
+      >
+        {{ service.emoji }} {{ service.name }}
+      </button>
+    }
+  </div>
+}

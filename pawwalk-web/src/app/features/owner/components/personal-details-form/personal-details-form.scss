@@ -1,0 +1,25 @@
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+  text-align: left;
+}
+
+.form-error {
+  margin-bottom: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 12px;
+
+  @include mx.mobile { grid-template-columns: 1fr; gap: 0; }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}

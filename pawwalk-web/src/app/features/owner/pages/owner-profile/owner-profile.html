@@ -1,0 +1,151 @@
+<div class="profile pw-page">
+  @if (profile(); as me) {
+    <!-- Header -->
+    <section class="hero">
+      <app-avatar [emoji]="me.avatarEmoji" tone="pink" [size]="96" [verified]="isFullyVerified()" />
+      <div class="hero__info">
+        <h1 class="hero__name">{{ me.fullName }}</h1>
+        <p class="hero__sub">Pet parent since {{ me.memberSince | date: 'MMMM yyyy' }} · {{ cityLabel() }}</p>
+        <ul class="hero__stats">
+          @for (stat of stats(); track stat.label; let i = $index) {
+            <li class="stat" appReveal revealEffect="zoom" [revealDelay]="i * 80">
+              <span class="stat__value">{{ stat.emoji }} {{ stat.value }}</span>
+              <span class="stat__label">{{ stat.label }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+      <button class="pw-btn pw-btn--yellow hero__edit" type="button" (click)="openEdit()">✏️ Edit profile</button>
+    </section>
+
+    <div class="grid">
+      <div class="grid__main">
+        <!-- Personal details -->
+        <section class="pw-card" id="details" appReveal>
+          <div class="pw-card__header">
+            <h2 class="pw-card__title">Personal details 👤</h2>
+            <button class="pw-link" type="button" (click)="openEdit()">Edit</button>
+          </div>
+          <dl class="details">
+            @for (row of detailRows(); track row.label) {
+              <div class="details__row">
+                <dt>{{ row.label }}</dt>
+                <dd>
+                  {{ row.value }}
+                  @if (row.verified === true) {
+                    <span class="pw-status" data-tone="green">✓ Verified</span>
+                  } @else if (row.verified === false) {
+                    <span class="pw-status" data-tone="pink">Not verified</span>
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <!-- Pets -->
+        <section class="pw-card" id="pets" appReveal>
+          <div class="pw-card__header">
+            <h2 class="pw-card__title">My pets 🐶</h2>
+            <button class="pw-btn pw-btn--sm" type="button" (click)="notify('Adding a pet')">+ Add pet</button>
+          </div>
+          <div class="pets">
+            @for (pet of me.pets; track pet.id; let i = $index) {
+              <app-pet-card [pet]="pet" variant="full" appReveal [revealDelay]="i * 100" />
+            }
+          </div>
+        </section>
+
+        <!-- Addresses -->
+        <section class="pw-card" id="addresses" appReveal>
+          <div class="pw-card__header">
+            <h2 class="pw-card__title">Pickup addresses 📍</h2>
+            <button class="pw-btn pw-btn--sm pw-btn--outline" type="button" (click)="notify('Adding an address')">
+              + Add address
+            </button>
+          </div>
+          <div class="addresses">
+            @for (address of me.addresses; track address.id) {
+              <article class="address" [class.address--default]="address.isDefault">
+                <span class="address__emoji" aria-hidden="true">{{ address.emoji }}</span>
+                <div class="address__body">
+                  <div class="address__title">
+                    <strong>{{ address.label }}</strong>
+                    @if (address.isDefault) {
+                      <span class="pw-status" data-tone="yellow">⭐ Default</span>
+                    }
+                  </div>
+                  <p>{{ address.line1 }}, {{ address.area }}, {{ address.city }}</p>
+                  @if (address.pickupNote) {
+                    <p class="address__note">📝 {{ address.pickupNote }}</p>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="grid__side">
+        <app-profile-completion-card [items]="me.completion" [percent]="completionPercent()" appReveal revealEffect="right" />
+
+        <!-- Emergency contact -->
+        <section class="pw-card emergency" id="emergency" appReveal revealEffect="right">
+          <div class="pw-card__header">
+            <h2 class="pw-card__title">Emergency contact 🆘</h2>
+          </div>
+          @if (me.emergencyContact; as contact) {
+            <p><strong>{{ contact.name }}</strong> ({{ contact.relation }})</p>
+            <p>+91 {{ contact.phone }}</p>
+          } @else {
+            <p class="emergency__empty">
+              Add someone we can call if we can't reach you during a walk. It takes 20 seconds.
+            </p>
+            <button class="pw-btn pw-btn--sm pw-btn--pink" type="button" (click)="notify('Emergency contacts')">
+              + Add contact
+            </button>
+          }
+        </section>
+
+        <!-- Preferences -->
+        <section class="pw-card" appReveal revealEffect="right">
+          <div class="pw-card__header">
+            <h2 class="pw-card__title">Notifications ⚙️</h2>
+          </div>
+          <ul class="prefs">
+            @for (pref of me.preferences; track pref.key) {
+              <li class="pref">
+                <div>
+                  <strong>{{ pref.label }}</strong>
+                  <small>{{ pref.description }}</small>
+                </div>
+                <nz-switch
+                  [ngModel]="pref.enabled"
+                  (ngModelChange)="onPreferenceChange(pref.key, $event)"
+                  [attr.aria-label]="pref.label"
+                />
+              </li>
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <app-modal [(open)]="editOpen" title="Edit personal details" emoji="✏️">
+      @if (editOpen()) {
+        <app-personal-details-form [profile]="me" (saved)="onSaved()" (cancelled)="closeEdit()" />
+      }
+    </app-modal>
+  } @else {
+    <app-skeleton [height]="180" [radius]="32" />
+    <div class="grid">
+      <div class="grid__main">
+        <app-skeleton [height]="220" [radius]="28" />
+        <app-skeleton [height]="320" [radius]="28" />
+      </div>
+      <div class="grid__side">
+        <app-skeleton [height]="340" [radius]="28" />
+      </div>
+    </div>
+  }
+</div>

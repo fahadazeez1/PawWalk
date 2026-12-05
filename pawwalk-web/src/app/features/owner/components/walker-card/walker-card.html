@@ -1,0 +1,32 @@
+<article class="walker" [attr.data-tone]="walker().tone">
+  <div class="walker__top">
+    <app-avatar [emoji]="walker().avatarEmoji" [tone]="walker().tone" [size]="58" [verified]="walker().verified" />
+    <div class="walker__identity">
+      <h3 class="walker__name">{{ walker().name }}</h3>
+      <p class="walker__meta">
+        ⭐ <strong>{{ walker().rating }}</strong> ({{ walker().reviewCount }}) · 📍 {{ walker().distanceKm }} km
+      </p>
+    </div>
+    <span class="walker__price">
+      <small>from</small>
+      {{ walker().startingPriceInr | currency: currency : 'symbol' : '1.0-0' }}
+    </span>
+  </div>
+
+  <p class="walker__tagline">“{{ walker().tagline }}”</p>
+
+  <div class="walker__chips">
+    <span class="pw-status" data-tone="sky">🐾 {{ walker().completedWalks }} walks</span>
+    @for (skill of visibleSkills(); track skill) {
+      <span class="pw-status" [attr.data-tone]="walker().tone">{{ skill }}</span>
+    }
+    @if (hiddenSkillCount()) {
+      <span class="pw-status">+{{ hiddenSkillCount() }}</span>
+    }
+  </div>
+
+  <div class="walker__footer">
+    <span class="walker__slot"><span class="walker__dot"></span>{{ walker().nextAvailableLabel }}</span>
+    <button class="pw-btn pw-btn--sm" type="button" (click)="book()">Book</button>
+  </div>
+</article>

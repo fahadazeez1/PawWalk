@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  width: 100%;
+  background: linear-gradient(90deg, #f1ead8 25%, #fff7e0 50%, #f1ead8 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

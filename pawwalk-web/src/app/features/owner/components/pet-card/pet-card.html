@@ -1,0 +1,37 @@
+<article class="pet" [attr.data-tone]="pet().tone" [class.pet--full]="variant() === 'full'">
+  <div class="pet__head">
+    <span class="pet__emoji" aria-hidden="true">{{ pet().emoji }}</span>
+    <div class="pet__identity">
+      <h4 class="pet__name">{{ pet().name }}</h4>
+      <p class="pet__summary">{{ summary() }}</p>
+    </div>
+    @if (variant() === 'full') {
+      <button class="pet__edit" type="button" [attr.aria-label]="'Edit ' + pet().name" (click)="edit()">✏️</button>
+    }
+  </div>
+
+  @if (variant() === 'full') {
+    <div class="pet__chips">
+      @for (chip of chips(); track chip.label) {
+        <span class="pw-status" [attr.data-tone]="chip.tone">{{ chip.label }}</span>
+      }
+    </div>
+
+    <dl class="pet__details">
+      <div>
+        <dt>Personality</dt>
+        <dd>{{ pet().temperament.join(' · ') }}</dd>
+      </div>
+      <div>
+        <dt>Walking instructions</dt>
+        <dd>{{ pet().walkingInstructions }}</dd>
+      </div>
+      <div>
+        <dt>Health notes</dt>
+        <dd>{{ pet().healthNotes ?? 'None added' }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <span class="pw-status pet__energy" data-tone="orange">{{ energyLabel() }}</span>
+  }
+</article>

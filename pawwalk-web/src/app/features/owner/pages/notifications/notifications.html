@@ -1,0 +1,47 @@
+<div class="notifications pw-page">
+  <header class="head">
+    <div>
+      <h1 class="head__title">Notifications 🔔</h1>
+      <p class="head__sub">{{ subtitle() }}</p>
+    </div>
+    @if (unreadCount()) {
+      <button class="pw-btn pw-btn--sm pw-btn--outline" type="button" (click)="markAllAsRead()">✓ Mark all as read</button>
+    }
+  </header>
+
+  <div class="filters" role="tablist" aria-label="Filter notifications">
+    @for (option of filterOptions; track option.label) {
+      <button
+        class="filter"
+        type="button"
+        role="tab"
+        [class.filter--active]="activeFilter() === option.value"
+        [attr.aria-selected]="activeFilter() === option.value"
+        (click)="setFilter(option.value)"
+      >
+        {{ option.emoji }} {{ option.label }}
+      </button>
+    }
+  </div>
+
+  @if (!loaded()) {
+    <div class="list">
+      @for (slot of skeletons; track slot) {
+        <app-skeleton [height]="88" [radius]="18" />
+      }
+    </div>
+  } @else {
+    @for (group of groups(); track group.label) {
+      <section class="group">
+        <h2 class="group__title">{{ group.label }}</h2>
+        <div class="list">
+          @for (notification of group.items; track notification.id; let i = $index) {
+            <app-notification-item [notification]="notification" (open)="open($event)" appReveal [revealDelay]="i * 50" />
+          }
+        </div>
+      </section>
+    } @empty {
+      <app-empty-state emoji="📭" title="Nothing here" message="No notifications in this category yet." />
+    }
+  }
+</div>

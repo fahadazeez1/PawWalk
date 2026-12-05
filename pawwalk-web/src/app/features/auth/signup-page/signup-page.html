@@ -27,6 +27,9 @@
     <nz-alert class="form-error" nzType="error" [nzMessage]="message" />
   }
 
+  <app-google-button [loading]="googleLoading()" [disabled]="busy()" (pressed)="continueWithGoogle()" />
+  <div class="or-divider">or sign up with email</div>
+
   <form nz-form nzLayout="vertical" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <nz-form-item>
       <nz-form-label nzFor="fullName" nzRequired>Full name</nz-form-label>
@@ -79,15 +82,17 @@
       </nz-form-control>
     </nz-form-item>
 
-    <app-button type="submit" size="lg" [block]="true" [loading]="loading()">Create account 🎉</app-button>
+    <app-button type="submit" size="lg" [block]="true" [loading]="emailLoading()" [disabled]="busy()">
+      Create account 🎉
+    </app-button>
   </form>
 
   <p class="form-switch">Already have an account? <a [routerLink]="loginUrl">Log in</a></p>
 </app-auth-shell>
 
 <app-modal [(open)]="successOpen" emoji="🎉" title="Welcome to the pack!" size="sm" [closeOnBackdrop]="false">
-  <p>Your account is ready. Log in to set up your profile and get going.</p>
+  <p>Your account is ready and you're signed in. Let's find your pup a walker!</p>
   <ng-container modalFooter>
-    <button class="pw-btn" type="button" (click)="goToLogin()">Go to login</button>
+    <button class="pw-btn" type="button" (click)="goToDashboard()">Go to my dashboard →</button>
   </ng-container>
 </app-modal>

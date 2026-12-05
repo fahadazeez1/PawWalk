@@ -1,0 +1,41 @@
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 18px;
+  background: var(--pw-white);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-pill);
+  box-shadow: var(--pw-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--pw-shadow-lg);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  &--compact {
+    padding: 4px 4px 4px 14px;
+    box-shadow: var(--pw-shadow-sm);
+  }
+
+  @include mx.mobile {
+    padding-left: 14px;
+  }
+}
+
+.search__icon {
+  font-size: 20px;
+}

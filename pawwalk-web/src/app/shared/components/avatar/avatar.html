@@ -1,0 +1,7 @@
+<span class="avatar" aria-hidden="true">{{ emoji() }}</span>
+@if (online()) {
+  <span class="avatar__dot" aria-label="Online"></span>
+}
+@if (verified()) {
+  <span class="avatar__badge" title="Verified">✓</span>
+}

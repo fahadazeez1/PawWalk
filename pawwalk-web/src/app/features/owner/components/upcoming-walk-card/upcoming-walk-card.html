@@ -1,0 +1,36 @@
+<article class="upcoming">
+  <header class="upcoming__header">
+    <span class="upcoming__eyebrow">🗓️ Next walk · {{ walk().scheduledAt | relativeTime }}</span>
+    <span class="pw-status" [attr.data-tone]="statusMeta().tone">{{ statusMeta().label }}</span>
+  </header>
+
+  <div class="upcoming__body">
+    <div class="upcoming__duo" aria-hidden="true">
+      <span class="upcoming__pet">{{ walk().petEmoji }}</span>
+      <span class="upcoming__x">×</span>
+      <app-avatar [emoji]="walk().walkerEmoji" [tone]="walk().walkerTone" [size]="56" [online]="true" />
+    </div>
+    <div class="upcoming__info">
+      <h3 class="upcoming__title">{{ walk().petName }} × {{ walk().walkerName }}</h3>
+      <p class="upcoming__when">{{ walk().scheduledAt | date: 'EEE, d MMM · h:mm a' }}</p>
+      <p class="upcoming__meta">
+        {{ walk().serviceName }} · {{ walk().durationMinutes }} min ·
+        {{ walk().priceInr | currency: currency : 'symbol' : '1.0-0' }} · 📍 {{ walk().pickupLabel }}
+      </p>
+    </div>
+  </div>
+
+  <ol class="tracker" aria-label="Booking progress">
+    @for (step of steps(); track step.status) {
+      <li class="tracker__step" [class]="'tracker__step--' + step.state">
+        <span class="tracker__dot" aria-hidden="true">{{ step.emoji }}</span>
+        <span class="tracker__label">{{ step.label }}</span>
+      </li>
+    }
+  </ol>
+
+  <div class="upcoming__actions">
+    <button class="pw-btn pw-btn--sm pw-btn--yellow" type="button" (click)="notify('Live tracking')">📍 Track live</button>
+    <button class="pw-btn pw-btn--sm pw-btn--outline" type="button" (click)="notify('Rescheduling')">Reschedule</button>
+  </div>
+</article>

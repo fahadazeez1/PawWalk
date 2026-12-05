@@ -1,0 +1,69 @@
+<div class="shell">
+  <app-sidebar class="shell__sidebar" [items]="navItems()">
+    @if (pupTip) {
+      <div class="tip">
+        <span class="tip__emoji" aria-hidden="true">💡</span>
+        <strong>Pup tip of the day</strong>
+        <p>{{ pupTip }}</p>
+      </div>
+    }
+    <button class="logout" type="button" (click)="logout()">🚪 Log out</button>
+  </app-sidebar>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <app-brand-logo class="topbar__logo" />
+
+      <a class="location-pill" [routerLink]="profileUrl" fragment="addresses">
+        <span class="location-pill__icon" aria-hidden="true">📍</span>
+        <span class="location-pill__text">
+          <small>Walks from</small>
+          <strong>{{ locationLabel() }}</strong>
+        </span>
+        <span class="location-pill__caret" aria-hidden="true">▾</span>
+      </a>
+
+      <div class="topbar__actions">
+        <button
+          class="bell"
+          type="button"
+          [class.bell--ringing]="unreadCount() > 0"
+          [attr.aria-label]="bellLabel()"
+          (click)="openNotifications()"
+        >
+          <span aria-hidden="true">🔔</span>
+          @if (unreadCount()) {
+            <span class="bell__badge">{{ unreadCount() }}</span>
+          }
+        </button>
+
+        @if (profile(); as me) {
+          <a class="me" [routerLink]="profileUrl" aria-label="My profile">
+            <app-avatar [emoji]="me.avatarEmoji" tone="pink" [size]="40" />
+            <span class="me__name">{{ me.firstName }}</span>
+          </a>
+        }
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<app-bottom-nav class="shell__bottom-nav" [items]="navItems()" />
+
+<app-side-drawer [(open)]="notificationsOpen" ariaLabel="Notifications">
+  <h2 class="drawer-title" drawerHeader>🔔 Notifications</h2>
+  <div class="drawer-list">
+    @for (notification of latestNotifications(); track notification.id) {
+      <app-notification-item [notification]="notification" [compact]="true" (open)="openNotification($event)" />
+    } @empty {
+      <app-empty-state emoji="😴" title="All quiet" message="No notifications yet." />
+    }
+  </div>
+  <a class="pw-btn pw-btn--block drawer-all" [routerLink]="notificationsUrl" (click)="closeNotifications()">
+    See all notifications
+  </a>
+</app-side-drawer>

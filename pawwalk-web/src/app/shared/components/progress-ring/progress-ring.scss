@@ -1,0 +1,40 @@
+:host {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+circle {
+  fill: none;
+}
+
+.track {
+  stroke: rgba(21, 21, 21, 0.1);
+}
+
+.bar {
+  stroke: var(--tone, var(--pw-green-bright));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s var(--pw-ease-bounce);
+  animation: ring-fill 1.2s var(--pw-ease-bounce);
+}
+
+.label {
+  position: relative;
+  text-align: center;
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--circumference);
+  }
+}

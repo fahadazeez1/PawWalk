@@ -1,0 +1,1 @@
+export type WalkerSkill = 'LARGE_DOGS' | 'PUPPIES' | 'SENIOR_DOGS' | 'REACTIVE_DOGS' | 'MEDICATION' | 'MULTI_DOG';

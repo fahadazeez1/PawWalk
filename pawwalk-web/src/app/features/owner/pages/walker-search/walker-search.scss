@@ -1,0 +1,113 @@
+@use 'mixins' as mx;
+
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.search-head {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(124, 92, 255, 0.25), transparent 45%),
+    var(--pw-sky-soft);
+  border: var(--pw-border);
+  border-radius: 32px;
+  box-shadow: var(--pw-shadow);
+
+  @include mx.tablet-down { grid-template-columns: 1fr; padding: 22px; }
+}
+
+.search-head__title {
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.search-head__sub {
+  margin-top: 6px;
+  color: var(--pw-ink-soft);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rating {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--pw-cream);
+  border: var(--pw-border);
+  border-radius: var(--pw-radius-pill);
+}
+
+.rating__chip {
+  padding: 6px 12px;
+  font-family: var(--pw-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pw-ink);
+  background: none;
+  border: 0;
+  border-radius: var(--pw-radius-pill);
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &--active {
+    background: var(--pw-yellow);
+    box-shadow: inset 0 0 0 1.5px var(--pw-ink);
+  }
+}
+
+.filters__sort {
+  width: 180px;
+}
+
+.filters__skills {
+  min-width: 220px;
+  max-width: 320px;
+  flex: 1;
+}
+
+.filters__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filters__clear {
+  margin-left: auto;
+}
+
+.results-head {
+  min-height: 24px;
+  font-size: 18px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  @include mx.tablet-down { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include mx.mobile { grid-template-columns: 1fr; }
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}

@@ -1,0 +1,23 @@
+<aside class="sidebar">
+  <app-brand-logo />
+
+  <nav class="sidebar__nav" aria-label="Main">
+    @for (item of items(); track item.path) {
+      <a
+        class="nav-item"
+        [routerLink]="item.path"
+        routerLinkActive="nav-item--active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="nav-item__emoji" aria-hidden="true">{{ item.emoji }}</span>
+        <span class="nav-item__label">{{ item.label }}</span>
+        @if (item.badge) {
+          <span class="nav-item__badge">{{ item.badge }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar__footer"><ng-content /></div>
+</aside>

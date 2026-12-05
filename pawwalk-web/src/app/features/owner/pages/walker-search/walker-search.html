@@ -1,0 +1,104 @@
+<div class="search-page pw-page">
+  <header class="search-head">
+    <div>
+      <h1 class="search-head__title">Find your walker 🔍</h1>
+      <p class="search-head__sub">Verified, rated and nearby. Pick someone your pup will love.</p>
+    </div>
+    <app-location-search
+      class="search-head__box"
+      [initialValue]="initialQuery"
+      placeholder="Search by sector, society or walker name"
+      (search)="onLocationSearch($event)"
+    />
+  </header>
+
+  <section class="filters pw-card" [formGroup]="form" aria-label="Filters">
+    <app-service-picker
+      variant="chips"
+      [services]="services()"
+      [selected]="selectedService()"
+      (select)="onServiceSelect($event)"
+    />
+
+    <div class="filters__row">
+      <div class="rating" role="group" aria-label="Minimum rating">
+        @for (option of ratingOptions; track option.value) {
+          <button
+            class="rating__chip"
+            type="button"
+            [class.rating__chip--active]="selectedRating() === option.value"
+            [attr.aria-pressed]="selectedRating() === option.value"
+            (click)="setMinRating(option.value)"
+          >
+            {{ option.emoji }} {{ option.label }}
+          </button>
+        }
+      </div>
+
+      <nz-select class="filters__sort" formControlName="sortBy" nzPlaceHolder="Sort by" aria-label="Sort by">
+        @for (option of sortOptions; track option.value) {
+          <nz-option [nzValue]="option.value" [nzLabel]="option.emoji + ' ' + option.label" />
+        }
+      </nz-select>
+
+      <nz-select
+        class="filters__skills"
+        nzMode="multiple"
+        [nzMaxTagCount]="2"
+        formControlName="skills"
+        nzPlaceHolder="Good with…"
+        nzAllowClear
+        aria-label="Walker skills"
+      >
+        @for (option of skillOptions; track option.value) {
+          <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
+        }
+      </nz-select>
+
+      <label class="filters__switch">
+        <nz-switch formControlName="verifiedOnly" nzSize="small" />
+        Verified only
+      </label>
+
+      @if (activeFilterCount()) {
+        <button class="pw-link filters__clear" type="button" (click)="clearFilters()">
+          Clear filters ({{ activeFilterCount() }})
+        </button>
+      }
+    </div>
+  </section>
+
+  <div class="results-head" aria-live="polite">
+    @if (!loading()) {
+      <strong>{{ resultsLabel() }}</strong>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="results">
+      @for (slot of skeletons; track slot) {
+        <app-skeleton [height]="260" [radius]="28" />
+      }
+    </div>
+  } @else if (walkers().length) {
+    <div class="results">
+      @for (walker of walkers(); track walker.id; let i = $index) {
+        <app-walker-card [walker]="walker" appReveal revealEffect="zoom" [revealDelay]="i * 60" />
+      }
+    </div>
+
+    @if (showPagination()) {
+      <nz-pagination
+        class="pager"
+        [nzPageIndex]="currentPage()"
+        [nzTotal]="totalElements()"
+        [nzPageSize]="pageSize"
+        (nzPageIndexChange)="onPageChange($event)"
+      />
+    }
+  } @else {
+    <app-empty-state emoji="🕵️" title="No walkers match (yet)" message="Try a nearby sector or loosen a filter or two.">
+      <button class="pw-btn pw-btn--sm" type="button" (click)="clearFilters()">Clear filters</button>
+    </app-empty-state>
+  }
+</div>

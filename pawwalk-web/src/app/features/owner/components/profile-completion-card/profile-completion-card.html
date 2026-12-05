@@ -1,0 +1,32 @@
+<section class="pw-card completion">
+  <div class="completion__head">
+    <app-progress-ring [percent]="percent()" [size]="96" [stroke]="10" tone="green">
+      <strong class="completion__percent">{{ percent() }}%</strong>
+    </app-progress-ring>
+    <div>
+      @if (isComplete()) {
+        <h3 class="pw-card__title">Profile complete 🎉</h3>
+        <p class="completion__sub">Walkers have everything they need. Legend.</p>
+      } @else {
+        <h3 class="pw-card__title">Almost there! 💪</h3>
+        <p class="completion__sub">{{ pendingCount() }} quick steps left to a pawfect profile.</p>
+      }
+    </div>
+  </div>
+
+  <ul class="checklist">
+    @for (item of items(); track item.key) {
+      <li class="checklist__item" [class.checklist__item--done]="item.done">
+        <span class="checklist__check" aria-hidden="true">{{ item.done ? '✓' : item.emoji }}</span>
+        <span class="checklist__label">{{ item.label }}</span>
+        @if (!item.done) {
+          <button class="pw-link checklist__action" type="button" (click)="completeItem(item)">Add</button>
+        }
+      </li>
+    }
+  </ul>
+
+  @if (showProfileLink()) {
+    <a class="pw-btn pw-btn--sm pw-btn--block pw-btn--outline completion__cta" [routerLink]="profileUrl">View my profile →</a>
+  }
+</section>

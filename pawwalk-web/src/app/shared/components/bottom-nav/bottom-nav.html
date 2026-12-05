@@ -1,0 +1,19 @@
+<nav class="tabs" aria-label="Main">
+  @for (item of items(); track item.path) {
+    <a
+      class="tab"
+      [routerLink]="item.path"
+      routerLinkActive="tab--active"
+      [routerLinkActiveOptions]="{ exact: item.exact }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="tab__emoji" aria-hidden="true">
+        {{ item.emoji }}
+        @if (item.badge) {
+          <span class="tab__badge">{{ item.badge }}</span>
+        }
+      </span>
+      <span class="tab__label">{{ item.label }}</span>
+    </a>
+  }
+</nav>

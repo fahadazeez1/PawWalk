@@ -1,0 +1,8 @@
+<div class="empty">
+  <span class="empty__emoji" aria-hidden="true">{{ emoji() }}</span>
+  <h3 class="empty__title">{{ title() }}</h3>
+  @if (message()) {
+    <p class="empty__message">{{ message() }}</p>
+  }
+  <div class="empty__action"><ng-content /></div>
+</div>
